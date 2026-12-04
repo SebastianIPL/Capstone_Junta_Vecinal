@@ -11,4 +11,4 @@ __pycache__/
 db.sqlite3
 *.sqlite3
 media/
-private/
+private/documents/Demo.mp4
