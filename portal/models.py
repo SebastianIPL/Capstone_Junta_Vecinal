@@ -371,3 +371,5 @@ class GuardMessage(models.Model):
 
     def __str__(self):
         return f"Mensaje #{self.pk}"
+
+from .models_directiva import HistorialDirectiva

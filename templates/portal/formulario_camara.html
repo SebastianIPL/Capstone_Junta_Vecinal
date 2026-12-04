@@ -10,7 +10,7 @@
     <!-- VOLVER -->
     <a href="{% url 'portal:gestionar_camaras' %}"
        class="inline-flex items-center text-sm font-semibold
-              text-blue-700 hover:text-blue-900 transition">
+              text-[#8F4D12] hover:text-[#51511D] transition">
         &larr; Volver a administrar cámaras
     </a>
 
@@ -19,7 +19,7 @@
                     shadow-sm overflow-hidden">
 
         <!-- ENCABEZADO -->
-        <div class="bg-slate-900 text-white p-6">
+        <div class="bg-[#6B6B28] text-white p-6">
 
             <h1 class="text-2xl font-bold">
                 {{ titulo }}
@@ -157,7 +157,7 @@
             </div>
 
             <!-- ESTADO -->
-            <div class="bg-blue-50 border border-blue-200
+            <div class="bg-[#FFF8E9] border border-[#E4CFAB]
                         rounded-xl p-5">
 
                 <div class="flex items-center gap-3">
@@ -165,13 +165,13 @@
                     {{ form.is_active }}
 
                     <label for="{{ form.is_active.id_for_label }}"
-                           class="text-sm font-bold text-blue-900">
+                           class="text-sm font-bold text-[#51511D]">
                         Mostrar cámara a los vecinos
                     </label>
 
                 </div>
 
-                <p class="text-xs text-blue-800 mt-3">
+                <p class="text-xs text-[#6B6B28] mt-3">
                     Si desactivas esta opción,
                     la cámara no aparecerá en el Portal Vecinal.
                     Podrás volver a activarla cuando quieras
@@ -191,8 +191,8 @@
                         pt-5 border-t border-slate-200">
 
                 <button type="submit"
-                        class="flex-1 bg-blue-700
-                               hover:bg-blue-800
+                        class="flex-1 bg-[#6B6B28]
+                               hover:bg-[#55551F]
                                text-white font-bold
                                px-6 py-3 rounded-xl transition">
                     Guardar cámara

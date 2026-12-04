@@ -8,7 +8,7 @@
 <div class="max-w-3xl mx-auto space-y-6">
 
     <a href="{% url 'portal:gestionar_porton' %}"
-       class="inline-flex text-blue-700
+       class="inline-flex text-[#8F4D12]
               font-semibold text-sm hover:underline">
         ← Volver al panel de accesos
     </a>
@@ -17,7 +17,7 @@
                     rounded-2xl shadow-sm overflow-hidden">
 
         <!-- ENCABEZADO -->
-        <div class="bg-slate-900 text-white p-6">
+        <div class="bg-[#6B6B28] text-white p-6">
 
             <span class="bg-amber-500 text-slate-950
                          text-xs font-bold px-3 py-1
@@ -133,7 +133,7 @@
             </div>
 
             <!-- ESTADO -->
-            <div class="bg-blue-50 border border-blue-200
+            <div class="bg-[#FFF8E9] border border-[#E4CFAB]
                         rounded-xl p-5">
 
                 <div class="flex items-center gap-3">
@@ -141,13 +141,13 @@
                     {{ form.is_active }}
 
                     <label for="{{ form.is_active.id_for_label }}"
-                           class="font-bold text-blue-900 text-sm">
+                           class="font-bold text-[#51511D] text-sm">
                         Permitir solicitudes simuladas
                     </label>
 
                 </div>
 
-                <p class="text-xs text-blue-800 mt-3">
+                <p class="text-xs text-[#6B6B28] mt-3">
                     Si desactivas esta opción, los vecinos
                     ya no podrán crear nuevas solicitudes
                     para este portón. Su historial se conserva.
@@ -160,8 +160,8 @@
                         gap-3 pt-5 border-t border-slate-200">
 
                 <button type="submit"
-                        class="flex-1 bg-blue-700
-                               hover:bg-blue-800
+                        class="flex-1 bg-[#6B6B28]
+                               hover:bg-[#55551F]
                                text-white font-bold
                                px-6 py-3 rounded-xl">
                     Guardar portón

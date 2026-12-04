@@ -1,0 +1,128 @@
+/* SUT · Estilo global basado en el mockup entregado
+   Verde #6B6B28 / Café #8F4D12 / Crema #F7DCA8
+   Conserva colores de error/éxito (rojo y verde) para accesibilidad.
+*/
+:root {
+  --sut-green: #6B6B28;
+  --sut-green-dark: #51511D;
+  --sut-brown: #8F4D12;
+  --sut-brown-dark: #733B0D;
+  --sut-cream: #F7DCA8;
+  --sut-cream-light: #FFF7E7;
+  --sut-ink: #303025;
+  --sut-outline: #E4CFAB;
+}
+html { min-height: 100%; }
+body.sut-body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--sut-cream);
+  color: var(--sut-ink);
+}
+.sut-navbar, html body.sut-body nav.sut-navbar {
+  width: 100%;
+  background-color: var(--sut-green) !important;
+  color: white !important;
+}
+.sut-brand, .sut-brand:hover { text-decoration: none; color: white; }
+.sut-nav-link { color: white !important; transition: background-color .15s ease; }
+.sut-nav-link:hover { background: var(--sut-green-dark); color: var(--sut-cream) !important; }
+.sut-nav-directiva {
+  background: var(--sut-cream) !important;
+  color: var(--sut-green) !important;
+  transition: background-color .15s ease;
+  white-space: nowrap;
+}
+.sut-nav-directiva:hover { background: #E9CB91 !important; }
+.sut-nav-logout {
+  border: 1px solid var(--sut-cream) !important;
+  background: var(--sut-green-dark) !important;
+  color: white !important;
+  white-space: nowrap;
+}
+.sut-nav-logout:hover { background: var(--sut-brown) !important; }
+.sut-main { flex: 1 0 auto; }
+.sut-footer, html body.sut-body footer.sut-footer {
+  width: 100%;
+  background: var(--sut-green) !important;
+  border-top: 3px solid var(--sut-brown);
+  color: white !important;
+}
+.sut-footer p:first-child { color: #FFFFFF !important; }
+.sut-footer p:nth-child(2) { color: var(--sut-cream) !important; }
+.sut-main .sut-icon-badge {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--sut-cream);
+  border-radius: 10px;
+}
+.sut-main .sut-icon-badge img {
+  display: block;
+  max-width: 30px;
+  max-height: 30px;
+  object-fit: contain;
+}
+.sut-main .sut-card {
+  background: white;
+  border: 1px solid var(--sut-outline);
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(57, 44, 17, .07);
+}
+.sut-main input:focus-visible, .sut-main textarea:focus-visible,
+.sut-main select:focus-visible {
+  border-color: var(--sut-green);
+  outline: 2px solid var(--sut-brown);
+  outline-offset: 1px;
+}
+.sut-main a:focus-visible, .sut-main button:focus-visible,
+.sut-navbar a:focus-visible, .sut-navbar button:focus-visible {
+  outline: 3px solid var(--sut-cream);
+  outline-offset: 2px;
+}
+.sut-main .sut-btn-primary { background: var(--sut-green); color: white; }
+.sut-main .sut-btn-primary:hover { background: var(--sut-green-dark); }
+.sut-main .sut-btn-secondary { background: var(--sut-brown); color: white; }
+.sut-main .sut-btn-secondary:hover { background: var(--sut-brown-dark); }
+@media (max-width: 640px) {
+  .sut-navbar > div > div { justify-content: center; }
+  .sut-main { padding-top: 20px; padding-bottom: 24px; }
+}
+
+
+/* Iconos originales entregados para SUT */
+.sut-asset-icon {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    vertical-align: middle;
+    flex: 0 0 auto;
+}
+.text-5xl > .sut-asset-icon,
+.text-4xl > .sut-asset-icon {
+    width: 58px;
+    height: 58px;
+}
+.sut-icon-badge .sut-asset-icon { width: 32px; height: 32px; }
+a .sut-asset-icon, button .sut-asset-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+}
+
+/* Íconos con variantes de color reales; no se usan filtros CSS. */
+.sut-asset-icon,
+.sut-icon-badge img {
+  object-fit: contain;
+}
+/* Los íconos de contraste crema deben ir directamente sobre superficies oscuras.
+   Si el fondo está translúcido, conserva el contraste del contenedor padre. */
+.sut-icon-badge {
+  background-color: var(--sut-cream);
+}
+.sut-icon-badge img { filter: none !important; }
+.sut-navbar img, .sut-footer img { filter: none !important; }

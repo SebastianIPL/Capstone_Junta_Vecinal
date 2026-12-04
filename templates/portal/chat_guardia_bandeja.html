@@ -1,5 +1,6 @@
 
 {% extends 'base/base.html' %}
+{% load static %}
 
 {% block title %}Chat con Guardia{% endblock %}
 
@@ -7,7 +8,7 @@
 
 <div class="max-w-5xl mx-auto space-y-6">
 
-    <section class="bg-slate-900 text-white rounded-2xl p-6">
+    <section class="bg-[#6B6B28] text-white rounded-2xl p-6">
 
         <span class="inline-block bg-amber-500
                      text-slate-950 text-xs font-bold
@@ -16,7 +17,7 @@
         </span>
 
         <h1 class="text-2xl font-bold mt-4">
-            🛡️ Chat con Guardia
+            <img src="{% static 'sut/img/variantes/seguridad-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Chat con Guardia
         </h1>
 
         <p class="text-slate-300 text-sm mt-2">
@@ -32,8 +33,8 @@
 
     {% if messages %}
         {% for message in messages %}
-            <div class="bg-blue-50 border border-blue-200
-                        text-blue-900 p-4 rounded-xl">
+            <div class="bg-[#FFF8E9] border border-[#E4CFAB]
+                        text-[#51511D] p-4 rounded-xl">
                 {{ message }}
             </div>
         {% endfor %}
@@ -79,7 +80,7 @@
             </select>
 
             <button type="submit"
-                    class="bg-blue-700 hover:bg-blue-800
+                    class="bg-[#6B6B28] hover:bg-[#55551F]
                            text-white font-bold
                            px-6 py-3 rounded-xl">
                 Abrir chat
@@ -133,9 +134,9 @@
                 <div class="flex items-center gap-4">
 
                     <div class="w-12 h-12 rounded-full
-                                bg-blue-100 flex items-center
+                                bg-[#F7DCA8] flex items-center
                                 justify-center text-xl">
-                        {% if es_guardia %}👤{% else %}🛡️{% endif %}
+                        {% if es_guardia %}<img src="{% static 'sut/img/variantes/usuarios-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">{% else %}<img src="{% static 'sut/img/variantes/seguridad-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">{% endif %}
                     </div>
 
                     <div>
@@ -159,7 +160,7 @@
 
                 </div>
 
-                <span class="text-blue-700 font-semibold text-sm">
+                <span class="text-[#8F4D12] font-semibold text-sm">
                     Ver chat →
                 </span>
 
@@ -169,7 +170,7 @@
 
             <div class="p-12 text-center">
 
-                <div class="text-5xl mb-4">💬</div>
+                <div class="text-5xl mb-4"><img src="{% static 'sut/img/variantes/chat-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"></div>
 
                 <h3 class="font-bold text-slate-900">
                     Sin conversaciones todavía
@@ -194,7 +195,7 @@
     </section>
 
     <a href="{% url 'portal:porton' %}"
-       class="inline-block text-blue-700
+       class="inline-block text-[#8F4D12]
               font-semibold text-sm">
         ← Volver al portón
     </a>

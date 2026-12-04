@@ -1,0 +1,70 @@
+/* =========================
+   ICONOS DEL TEMA SUT
+========================= */
+
+.sut-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sut-icon-box--cream {
+    background: #F7DCA8;
+}
+
+.sut-icon-box--green {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.sut-icon-box--soft {
+    background: #EAF7EF;
+}
+
+.sut-icon {
+    display: block;
+    object-fit: contain;
+}
+
+.sut-icon--18 {
+    width: 18px;
+    height: 18px;
+}
+
+.sut-icon--20 {
+    width: 20px;
+    height: 20px;
+}
+
+.sut-icon--24 {
+    width: 24px;
+    height: 24px;
+}
+
+.sut-icon--28 {
+    width: 28px;
+    height: 28px;
+}
+
+.sut-icon--32 {
+    width: 32px;
+    height: 32px;
+}
+
+.sut-empty-icon {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin: 0 auto 1rem auto;
+}
+
+/* Botón con icono */
+.sut-btn-with-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}

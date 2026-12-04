@@ -1,5 +1,6 @@
 
 {% extends "base/base.html" %}
+{% load static %}
 
 {% block title %}Política de Privacidad - SUT{% endblock %}
 
@@ -11,7 +12,7 @@
                 border border-slate-200 p-6 md:p-10">
 
         <div class="mb-8 border-b border-slate-200 pb-6">
-            <div class="text-4xl mb-4">🔐</div>
+            <div class="text-4xl mb-4"><img src="{% static 'sut/img/variantes/seguridad-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"></div>
 
             <h1 class="text-3xl font-bold text-slate-900">
                 Política de Privacidad
@@ -336,7 +337,7 @@
 
         <div class="mt-10 pt-6 border-t border-slate-200">
             <a href="{% url 'portal:login' %}"
-               class="inline-block bg-slate-900
+               class="inline-block bg-[#6B6B28]
                       hover:bg-slate-800 text-white
                       font-semibold px-6 py-3
                       rounded-xl transition">

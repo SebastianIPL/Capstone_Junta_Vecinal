@@ -1,5 +1,6 @@
 
 {% extends 'base/base.html' %}
+{% load static %}
 
 {% block title %}Cámaras Comunitarias - Portal Vecinal{% endblock %}
 
@@ -23,15 +24,15 @@
         </div>
 
         <a href="{% url 'portal:dashboard' %}"
-           class="text-sm font-semibold text-blue-700
-                  hover:text-blue-900">
+           class="text-sm font-semibold text-[#8F4D12]
+                  hover:text-[#51511D]">
 
             &larr; Volver al portal
         </a>
     </div>
 
     <!-- PRESENTACIÓN -->
-    <section class="bg-slate-900 text-white
+    <section class="bg-[#6B6B28] text-white
                     rounded-2xl p-6 sm:p-8">
 
         <div class="flex flex-col sm:flex-row
@@ -40,7 +41,7 @@
             <div class="w-16 h-16 bg-white/10
                         rounded-2xl flex items-center
                         justify-center text-4xl">
-                📹
+                <img src="{% static 'sut/img/variantes/camaras-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">
             </div>
 
             <div>
@@ -90,7 +91,7 @@
                 <div class="text-center p-6">
 
                     <div class="text-5xl mb-4">
-                        📹
+                        <img src="{% static 'sut/img/variantes/camaras-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">
                     </div>
 
                     <p class="text-slate-200
@@ -122,12 +123,12 @@
                         </h3>
 
                         <p class="text-sm text-slate-500 mt-1">
-                            📍 {{ camara.location }}
+                            {{ camara.location }}
                         </p>
                     </div>
 
                     <span class="text-xs font-semibold
-                                 bg-blue-100 text-blue-700
+                                 bg-[#F7DCA8] text-[#8F4D12]
                                  px-3 py-1 rounded-full">
                         Fuente pública
                     </span>
@@ -151,7 +152,7 @@
                    rel="noopener noreferrer"
                    class="mt-5 inline-flex w-full
                           items-center justify-center gap-2
-                          bg-blue-700 hover:bg-blue-800
+                          bg-[#6B6B28] hover:bg-[#55551F]
                           text-white text-sm font-bold
                           px-5 py-3 rounded-xl transition">
 
@@ -174,7 +175,7 @@
                     p-12 text-center">
 
         <div class="text-5xl mb-4">
-            📹
+            <img src="{% static 'sut/img/variantes/camaras-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">
         </div>
 
         <h2 class="text-xl font-bold text-slate-900 mb-3">

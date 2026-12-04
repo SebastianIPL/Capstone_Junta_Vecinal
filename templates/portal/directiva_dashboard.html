@@ -1,8 +1,9 @@
 {% extends 'base/base.html' %}
+{% load static %}
 {% block title %}Panel Directiva - Junta de Vecinos{% endblock %}
 {% block content %}
 <div class="max-w-7xl mx-auto space-y-6">
-    <section class="bg-slate-900 text-white p-6 rounded-2xl shadow-sm">
+    <section class="bg-[#6B6B28] text-white p-6 rounded-2xl shadow-sm">
         <div class="flex flex-col sm:flex-row justify-between gap-4">
             <div>
                 <span class="inline-block bg-amber-500 text-slate-950
@@ -19,13 +20,13 @@
             </div>
             <div class="flex flex-wrap items-start gap-2">
                 <a href="{% url 'portal:dashboard' %}"
-                   class="bg-slate-700 hover:bg-slate-600
+                   class="bg-[#55551F] hover:bg-slate-600
                           px-4 py-2 rounded-lg text-sm transition">
                     Volver al portal
                 </a>
                 {% if user.is_staff or user.is_superuser %}
                 <a href="/admin/"
-                   class="bg-blue-600 hover:bg-blue-700
+                   class="bg-[#6B6B28] hover:bg-[#55551F]
                           px-4 py-2 rounded-lg text-sm transition">
                     Django Admin
                 </a>
@@ -54,7 +55,7 @@
             <p class="text-sm text-slate-500">
                 Certificados aprobados
             </p>
-            <p class="text-3xl font-bold text-blue-600 mt-2">
+            <p class="text-3xl font-bold text-[#8F4D12] mt-2">
                 {{ total_aprobados_cert|default:"0" }}
             </p>
         </div>
@@ -72,9 +73,8 @@
            class="bg-white p-6 rounded-2xl border border-slate-200
                   shadow-sm hover:shadow-md hover:border-amber-300
                   transition flex flex-col">
-            <div class="w-12 h-12 bg-amber-100 rounded-xl
-                        flex items-center justify-center text-2xl mb-4">
-                📢
+            <div class="w-12 h-12 sut-icon-badge bg-amber-100 rounded-xl
+                        flex items-center justify-center  mb-4"><img src="{% static 'sut/img/variantes/aviso-oliva.png' %}" alt="" aria-hidden="true" loading="lazy">
             </div>
             <h2 class="text-lg font-bold text-slate-900 mb-2">
                 Noticias y Avisos
@@ -92,9 +92,8 @@
            class="bg-white p-6 rounded-2xl border border-slate-200
                   shadow-sm hover:shadow-md hover:border-green-300
                   transition flex flex-col">
-            <div class="w-12 h-12 bg-green-100 rounded-xl
-                        flex items-center justify-center text-2xl mb-4">
-                💬
+            <div class="w-12 h-12 sut-icon-badge bg-green-100 rounded-xl
+                        flex items-center justify-center  mb-4"><img src="{% static 'sut/img/variantes/chat-oliva.png' %}" alt="" aria-hidden="true" loading="lazy">
             </div>
             <h2 class="text-lg font-bold text-slate-900 mb-2">
                 Administrar Chat Comunitario
@@ -111,11 +110,10 @@
         </a>
         <a href="{% url 'portal:gestionar_camaras' %}"
            class="bg-white p-6 rounded-2xl border border-slate-200
-                  shadow-sm hover:shadow-md hover:border-blue-300
+                  shadow-sm hover:shadow-md hover:border-[#C4B27E]
                   transition flex flex-col">
-            <div class="w-12 h-12 bg-blue-100 rounded-xl
-                        flex items-center justify-center text-2xl mb-4">
-                📹
+            <div class="w-12 h-12 sut-icon-badge bg-[#F7DCA8] rounded-xl
+                        flex items-center justify-center  mb-4"><img src="{% static 'sut/img/variantes/camaras-oliva.png' %}" alt="" aria-hidden="true" loading="lazy">
             </div>
             <h2 class="text-lg font-bold text-slate-900 mb-2">
                 Administrar Cámaras
@@ -126,7 +124,7 @@
                 sus ubicaciones y controla cuáles
                 están disponibles para los vecinos.
             </p>
-            <span class="text-sm font-semibold text-blue-700">
+            <span class="text-sm font-semibold text-[#8F4D12]">
                 Gestionar cámaras →
             </span>
         </a>
@@ -135,10 +133,9 @@
                   border-slate-200 shadow-sm
                   hover:shadow-md hover:border-emerald-300
                   transition flex flex-col">
-            <div class="w-12 h-12 bg-emerald-100
+            <div class="w-12 h-12 sut-icon-badge bg-emerald-100
                         rounded-xl flex items-center
-                        justify-center text-2xl mb-4">
-                🛡️
+                        justify-center  mb-4"><img src="{% static 'sut/img/variantes/seguridad-oliva.png' %}" alt="" aria-hidden="true" loading="lazy">
             </div>
             <h2 class="text-lg font-bold text-slate-900 mb-2">
                 Control de Portón y Guardia
@@ -158,10 +155,9 @@
                   border border-slate-200 shadow-sm
                   hover:shadow-md hover:border-emerald-300
                   transition flex flex-col">
-            <div class="w-12 h-12 bg-emerald-100
+            <div class="w-12 h-12 sut-icon-badge bg-emerald-100
                         rounded-xl flex items-center
-                        justify-center text-2xl mb-4">
-                🛡️
+                        justify-center  mb-4"><img src="{% static 'sut/img/variantes/seguridad-oliva.png' %}" alt="" aria-hidden="true" loading="lazy">
             </div>
             <h2 class="text-lg font-bold text-slate-900 mb-2">
                 Administrar Guardias
@@ -175,26 +171,48 @@
                 Gestionar guardias →
             </span>
         </a>
+        <!-- GESTIÓN DE ADMINISTRADORES -->
+        {% if user.is_superuser or user.role == 'ADMIN' %}
+        <a href="{% url 'portal:gestionar_directiva' %}"
+           class="bg-white p-6 rounded-2xl border border-slate-200
+                  shadow-sm hover:shadow-md hover:border-[#C4B27E]
+                  transition flex flex-col">
+            <div class="w-12 h-12 sut-icon-badge bg-[#F7DCA8] rounded-xl
+                        flex items-center justify-center  mb-4"><img src="{% static 'sut/img/variantes/admin-oliva.png' %}" alt="" aria-hidden="true" loading="lazy">
+            </div>
+            <h2 class="text-lg font-bold text-slate-900 mb-2">
+                Gestionar Administradores
+            </h2>
+            <p class="text-sm text-slate-500 mb-5 flex-grow">
+                Designa nuevos administradores y directivos, revoca sus
+                permisos cuando finalicen sus cargos y consulta el historial.
+            </p>
+            <span class="text-sm font-semibold text-[#8F4D12]">
+                Administrar directiva →
+            </span>
+        </a>
+        {% endif %}
+
         <!-- SOLICITUDES DE REGISTRO DE VECINOS -->
         <a href="{% url 'residents:solicitudes_registro' %}"
-           class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-violet-300 transition flex flex-col">
-            <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center text-2xl mb-4">👥</div>
+           class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-[#8F4D12] transition flex flex-col">
+            <div class="w-12 h-12 sut-icon-badge bg-[#F7DCA8] rounded-xl flex items-center justify-center  mb-4"><img src="{% static 'sut/img/variantes/registro-oliva.png' %}" alt="" aria-hidden="true" loading="lazy"></div>
             <h2 class="text-lg font-bold text-slate-900 mb-2">Solicitudes de Registro</h2>
             <p class="text-sm text-slate-500 mb-5 flex-grow">
                 Revisa los registros de nuevos vecinos y aprueba o rechaza sus solicitudes de acceso al portal.
             </p>
-            <span class="text-sm font-semibold text-violet-700">Revisar solicitudes de vecinos →</span>
+            <span class="text-sm font-semibold text-[#8F4D12]">Revisar solicitudes de vecinos →</span>
         </a>
     </section>
     <div class="flex flex-wrap gap-3 border-b border-slate-200 pb-4">
         <a href="{% url 'portal:directiva_dashboard' %}?tab=certificados"
            class="px-4 py-3 rounded-xl text-sm font-semibold transition
                   {% if active_tab != 'reservas' %}
-                      bg-blue-700 text-white
+                      bg-[#6B6B28] text-white
                   {% else %}
                       bg-white text-slate-700 border border-slate-200 hover:bg-slate-50
                   {% endif %}">
-            📄 Solicitudes de Certificados
+            <img src="{% static 'sut/img/variantes/certificados-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Solicitudes de Certificados
         </a>
         <a href="{% url 'portal:directiva_dashboard' %}?tab=reservas"
            class="px-4 py-3 rounded-xl text-sm font-semibold transition
@@ -203,7 +221,7 @@
                   {% else %}
                       bg-white text-slate-700 border border-slate-200 hover:bg-slate-50
                   {% endif %}">
-            🏢 Reservas de Espacios
+            <img src="{% static 'sut/img/variantes/espacios-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Reservas de Espacios
         </a>
     </div>
     {% if active_tab != 'reservas' %}
@@ -252,7 +270,7 @@
                             <a href="{{ cert.address_proof.url }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="text-blue-700 hover:underline font-medium">
+                               class="text-[#8F4D12] hover:underline font-medium">
                                 Ver archivo
                             </a>
                             {% else %}
@@ -283,7 +301,7 @@
                             </div>
                             {% elif cert.status == 'APROBADO' %}
                             <a href="{% url 'certificates:download_pdf' cert.id %}"
-                               class="text-blue-700 hover:underline font-semibold">
+                               class="text-[#8F4D12] hover:underline font-semibold">
                                 Descargar PDF
                             </a>
                             {% else %}
@@ -321,7 +339,7 @@
                 </p>
             </div>
             <a href="{% url 'spaces:crear_espacio' %}"
-               class="bg-slate-900 hover:bg-slate-800 text-white
+               class="bg-[#6B6B28] hover:bg-slate-800 text-white
                       px-4 py-2 rounded-lg text-sm font-semibold transition">
                 + Nuevo espacio
             </a>

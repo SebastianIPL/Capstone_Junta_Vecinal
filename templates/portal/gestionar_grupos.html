@@ -1,5 +1,6 @@
 
 {% extends 'base/base.html' %}
+{% load static %}
 
 {% block title %}Administrar Grupos - Directiva{% endblock %}
 
@@ -57,7 +58,7 @@
                 <div class="w-12 h-12 bg-green-100
                             rounded-xl flex items-center
                             justify-center text-2xl">
-                    💬
+                    <img src="{% static 'sut/img/variantes/chat-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">
                 </div>
 
                 {% if grupo.is_active %}
@@ -111,12 +112,12 @@
 
                     <a href="{% url 'portal:editar_grupo' grupo.pk %}"
                        class="flex-1 text-center
-                              bg-blue-100 hover:bg-blue-200
-                              text-blue-700 font-semibold
+                              bg-[#F7DCA8] hover:bg-blue-200
+                              text-[#8F4D12] font-semibold
                               text-sm px-4 py-3 rounded-xl
                               transition">
 
-                        ✏️ Editar
+                        Editar
                     </a>
 
                     <form method="post"
@@ -133,7 +134,7 @@
                                        text-sm px-4 py-3
                                        rounded-xl transition">
 
-                            🗑️ Eliminar
+                            Eliminar
 
                         </button>
 
@@ -155,7 +156,7 @@
                     border border-slate-200
                     p-12 text-center">
 
-        <div class="text-5xl mb-4">💬</div>
+        <div class="text-5xl mb-4"><img src="{% static 'sut/img/variantes/chat-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"></div>
 
         <h2 class="text-xl font-bold mb-2">
             Todavía no hay grupos registrados
@@ -182,7 +183,7 @@
     <!-- REGRESAR -->
     <a href="{% url 'portal:directiva_dashboard' %}"
        class="inline-flex text-sm font-semibold
-              text-blue-700 hover:text-blue-900">
+              text-[#8F4D12] hover:text-[#51511D]">
 
         ← Volver al Panel Directiva
 

@@ -1,0 +1,86 @@
+/* SUT — fiel al mockup de Group 5.pdf — paleta de usuario */
+:root {
+  --sut-verde: #6B6B28;
+  --sut-cafe: #8F4D12;
+  --sut-crema: #F7DCA8;
+  --sut-verde-hover: #55551F;
+  --sut-texto: #373722;
+}
+.sut-mock { 
+  font-family: 'Arial', sans-serif;
+  color: var(--sut-texto);
+  background: var(--sut-crema);
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  padding: 0 0 64px;
+}
+.sut-mock *, .sut-mock *::before, .sut-mock *::after {box-sizing:border-box;}
+.sut-mock .sut-banner {
+  background: var(--sut-verde); color:#fff;
+  padding: 13px max(20px, calc((100vw - 1120px)/2));
+  display:flex;align-items:center;gap:16px;
+  min-height:100px;
+}
+.sut-mock .sut-banner__logo {height:70px;width:70px;object-fit:contain;}
+.sut-mock .sut-banner__name {font-size:clamp(20px,2.3vw,28px);font-weight:800;letter-spacing:-0.03em;}
+.sut-mock .sut-wrap {max-width:1120px;margin:0 auto;padding:44px 22px 0;}
+.sut-mock .sut-welcome {
+  background:#fff; border-radius:8px;
+  min-height:140px;padding:25px 24px;margin:0 0 40px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.sut-mock .sut-welcome h1 {color:var(--sut-verde);font-size:clamp(24px,2.2vw,30px);font-weight:800;line-height:1.2;margin:0 0 12px;}
+.sut-mock .sut-welcome p {font-size:15px;color:#55564d;max-width:790px;line-height:1.55;margin:0}
+.sut-mock .sut-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;}
+.sut-mock .sut-card {
+  position:relative;min-height:195px;
+  background:white;border:1px solid rgba(143,77,18,.08);border-radius:7px;
+  padding:20px 18px;
+  display:flex;flex-direction:column;text-decoration:none;
+  box-shadow:0 2px 8px rgba(70,54,14,.04);
+  transition:transform .16s,box-shadow .16s,border-color .16s;
+}
+.sut-mock a.sut-card:hover,.sut-mock a.sut-card:focus-visible {transform:translateY(-3px);border-color:var(--sut-cafe);box-shadow:0 9px 22px rgba(70,54,14,.12);}
+.sut-mock a.sut-card:focus-visible {outline:3px solid var(--sut-cafe);outline-offset:3px;}
+.sut-mock .sut-iconbox {width:42px;height:42px;border-radius:7px;background:var(--sut-crema);display:flex;align-items:center;justify-content:center;flex:none;margin-bottom:14px;}
+.sut-mock .sut-iconbox img {max-width:27px;max-height:27px;object-fit:contain;}
+.sut-mock .sut-card h2 {font-weight:800;font-size:18px;color:var(--sut-verde);margin:0 0 8px;line-height:1.25}
+.sut-mock .sut-card p {font-size:13px;color:#55564c;line-height:1.5;margin:0 0 17px;flex:1}
+.sut-mock .sut-card .sut-action {font-size:13px;font-weight:800;color:var(--sut-cafe);margin-top:auto}
+.sut-mock .sut-pill {display:inline-flex;padding:7px 12px;border-radius:99px;background:#f6eedb;color:var(--sut-verde);font-size:12px;font-weight:700;margin-top:14px;align-self:flex-start;}
+.sut-mock .sut-back {display:inline-flex;margin-top:26px;color:var(--sut-cafe);font-size:14px;font-weight:700;text-decoration:none;}
+.sut-mock .sut-stat-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 26px;}
+.sut-mock .sut-stat {background:white;padding:18px;border-radius:8px;border-left:4px solid var(--sut-verde);}
+.sut-mock .sut-stat__label {font-size:12px;color:#666;font-weight:600}
+.sut-mock .sut-stat__count {font-weight:800;font-size:28px;color:var(--sut-verde);margin-top:8px}
+.sut-mock .sut-section-heading{margin:34px 0 15px;font-size:20px;font-weight:800;color:var(--sut-verde);}
+.sut-mock .sut-panels {background:#fff;border-radius:10px;padding:22px;margin-top:26px;}
+.sut-mock .sut-panels > * {max-width:100%;}
+.sut-mock .sut-panels table {min-width:740px;}
+.sut-mock .sut-panels .overflow-x-auto {overflow-x:auto;}
+.sut-mock .sut-panels a {color:var(--sut-cafe);}
+.sut-mock .sut-panels a:hover{text-decoration:underline;}
+.sut-mock .sut-panel-tab {display:inline-flex;padding:10px 14px;border-radius:9px;background:white;color:var(--sut-verde);text-decoration:none;font-weight:700;margin:0 6px 8px 0;border:1px solid #d7c79f;font-size:14px;}
+.sut-mock .sut-panel-tab.active {background:var(--sut-verde);border-color:var(--sut-verde);color:white;}
+@media (max-width: 850px) {
+ .sut-mock .sut-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+ .sut-mock .sut-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .sut-mock .sut-wrap {padding-top:26px;}
+}
+@media(max-width: 540px) {
+ .sut-mock .sut-banner {min-height:76px;gap:10px;}
+ .sut-mock .sut-banner__logo {height:48px;width:48px;}
+ .sut-mock .sut-grid {grid-template-columns:1fr;gap:14px;}
+ .sut-mock .sut-card {min-height:170px;}
+ .sut-mock .sut-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+ .sut-mock .sut-welcome {margin-bottom:22px;min-height:118px;}
+}
+
+/* Llevar acentos de las tablas del panel al nuevo tema, sin alterar estados peligrosos */
+.sut-mock .sut-panels [class*="bg-blue-700"] {background-color:var(--sut-verde) !important; color:#fff !important;}
+.sut-mock .sut-panels [class*="bg-emerald-700"] {background-color:var(--sut-verde) !important; color:#fff !important;}
+.sut-mock .sut-panels [class*="text-blue-700"]:not([class*="bg-blue-700"]),
+.sut-mock .sut-panels [class*="text-emerald-700"]:not([class*="bg-emerald-700"]) {color:var(--sut-cafe) !important;}

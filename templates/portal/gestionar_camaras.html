@@ -1,5 +1,6 @@
 
 {% extends 'base/base.html' %}
+{% load static %}
 
 {% block title %}Administrar Cámaras - Directiva{% endblock %}
 
@@ -27,7 +28,7 @@
 
             <a href="{% url 'portal:crear_camara' %}"
                class="inline-flex items-center justify-center
-                      bg-blue-700 hover:bg-blue-800
+                      bg-[#6B6B28] hover:bg-[#55551F]
                       text-white font-bold text-sm
                       px-5 py-3 rounded-xl transition">
 
@@ -53,10 +54,10 @@
             <div class="flex justify-between items-start
                         gap-3 mb-4">
 
-                <div class="w-12 h-12 bg-blue-100
+                <div class="w-12 h-12 bg-[#F7DCA8]
                             rounded-xl flex items-center
                             justify-center text-2xl">
-                    📹
+                    <img src="{% static 'sut/img/variantes/camaras-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">
                 </div>
 
                 {% if camara.is_active %}
@@ -83,7 +84,7 @@
             </h2>
 
             <p class="text-sm text-slate-500 mt-2">
-                📍 {{ camara.location }}
+                {{ camara.location }}
             </p>
 
             {% if camara.description %}
@@ -107,7 +108,7 @@
                 <a href="{{ camara.source_url }}"
                    target="_blank"
                    rel="noopener noreferrer"
-                   class="inline-block text-sm text-blue-700
+                   class="inline-block text-sm text-[#8F4D12]
                           hover:underline break-all">
 
                     Ver fuente pública ↗
@@ -120,12 +121,12 @@
             <div class="flex gap-3 mt-5">
 
                 <a href="{% url 'portal:editar_camara' camara.pk %}"
-                   class="flex-1 bg-blue-100 hover:bg-blue-200
-                          text-blue-700 text-center
+                   class="flex-1 bg-[#F7DCA8] hover:bg-blue-200
+                          text-[#8F4D12] text-center
                           font-semibold text-sm
                           px-4 py-3 rounded-xl transition">
 
-                    ✏️ Editar
+                    Editar
                 </a>
 
                 <form method="post"
@@ -142,7 +143,7 @@
                                    text-sm px-4 py-3
                                    rounded-xl transition">
 
-                        🗑️ Eliminar
+                        Eliminar
                     </button>
 
                 </form>
@@ -161,7 +162,7 @@
                     border border-slate-200
                     p-12 text-center">
 
-        <div class="text-5xl mb-4">📹</div>
+        <div class="text-5xl mb-4"><img src="{% static 'sut/img/variantes/camaras-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"></div>
 
         <h2 class="text-xl font-bold mb-3">
             No hay cámaras registradas
@@ -173,8 +174,8 @@
         </p>
 
         <a href="{% url 'portal:crear_camara' %}"
-           class="inline-flex bg-blue-700
-                  hover:bg-blue-800 text-white
+           class="inline-flex bg-[#6B6B28]
+                  hover:bg-[#55551F] text-white
                   font-semibold px-5 py-3 rounded-xl">
 
             Agregar primera cámara
@@ -187,7 +188,7 @@
 
     <a href="{% url 'portal:directiva_dashboard' %}"
        class="inline-flex text-sm font-semibold
-              text-blue-700 hover:text-blue-900">
+              text-[#8F4D12] hover:text-[#51511D]">
 
         ← Volver al Panel Directiva
 

@@ -7,7 +7,7 @@ from . import views_chat
 from . import views_gate
 from . import views_guards
 from . import views_guard_chat
-
+from . import views_directiva
 from .views import (
     dashboard_view,
     mis_certificados_view,
@@ -21,6 +21,18 @@ from .views import (
 app_name = "portal"
 
 urlpatterns = [
+
+
+path(
+    "directiva/gestion/",
+    views_directiva.gestionar_directiva,
+    name="gestionar_directiva",
+),
+path(
+    "directiva/cambiar-rol/",
+    views_directiva.cambiar_rol_directiva,
+    name="cambiar_rol_directiva",
+),
 
     # ===================================
     # DASHBOARD Y CERTIFICADOS

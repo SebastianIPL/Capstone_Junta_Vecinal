@@ -1,5 +1,6 @@
 
 {% extends 'base/base.html' %}
+{% load static %}
 
 {% block title %}Control de Portón - Junta de Vecinos{% endblock %}
 
@@ -8,7 +9,7 @@
 <div class="max-w-6xl mx-auto space-y-6">
 
     <!-- ENCABEZADO -->
-    <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8">
+    <section class="bg-[#6B6B28] text-white rounded-2xl p-6 sm:p-8">
 
         <div class="flex flex-col sm:flex-row
                     justify-between items-start gap-4">
@@ -21,7 +22,7 @@
                 </span>
 
                 <h1 class="text-2xl font-bold mt-4">
-                    🚪 Control de Portón
+                    <img src="{% static 'sut/img/variantes/porton-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Control de Portón
                 </h1>
 
                 <p class="text-slate-300 text-sm mt-2">
@@ -31,7 +32,7 @@
             </div>
 
             <a href="{% url 'portal:dashboard' %}"
-               class="bg-slate-700 hover:bg-slate-600
+               class="bg-[#55551F] hover:bg-slate-600
                       text-white px-4 py-2 rounded-lg text-sm">
                 Volver al portal
             </a>
@@ -55,8 +56,8 @@
     <!-- MENSAJES -->
     {% if messages %}
     {% for message in messages %}
-    <div class="rounded-xl bg-blue-50 border
-                border-blue-200 text-blue-900
+    <div class="rounded-xl bg-[#FFF8E9] border
+                border-[#E4CFAB] text-[#51511D]
                 p-4 text-sm">
         {{ message }}
     </div>
@@ -85,14 +86,14 @@
                         </h2>
 
                         <p class="text-sm text-slate-500 mt-2">
-                            📍 {{ porton.location|default:"Ubicación no especificada" }}
+                            {{ porton.location|default:"Ubicación no especificada" }}
                         </p>
                     </div>
 
-                    <div class="w-12 h-12 bg-blue-100
+                    <div class="w-12 h-12 bg-[#F7DCA8]
                                 rounded-xl flex items-center
                                 justify-center text-2xl">
-                        🚪
+                        <img src="{% static 'sut/img/variantes/porton-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon">
                     </div>
 
                 </div>
@@ -135,7 +136,7 @@
                                        px-5 py-4 rounded-xl
                                        transition">
 
-                            📞 Simular llamada
+                            <img src="{% static 'sut/img/variantes/porton-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Simular llamada
 
                         </button>
 
@@ -152,13 +153,13 @@
                                value="SMS">
 
                         <button type="submit"
-                                class="w-full bg-blue-700
-                                       hover:bg-blue-800
+                                class="w-full bg-[#6B6B28]
+                                       hover:bg-[#55551F]
                                        text-white font-bold
                                        px-5 py-4 rounded-xl
                                        transition">
 
-                            💬 Simular SMS
+                            <img src="{% static 'sut/img/variantes/chat-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Simular SMS
 
                         </button>
 
@@ -185,7 +186,7 @@
     <section class="bg-white border border-slate-200
                     rounded-2xl p-12 text-center">
 
-        <div class="text-5xl mb-4">🚪</div>
+        <div class="text-5xl mb-4"><img src="{% static 'sut/img/variantes/porton-oliva.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"></div>
 
         <h2 class="text-xl font-bold text-slate-900">
             No hay portones disponibles
@@ -306,9 +307,9 @@
     {% if puede_atender %}
     <div>
         <a href="{% url 'portal:gestionar_porton' %}"
-           class="inline-flex bg-slate-900 text-white
+           class="inline-flex bg-[#6B6B28] text-white
                   px-5 py-3 rounded-xl font-semibold text-sm">
-            🛡️ Ir al panel del guardia
+            <img src="{% static 'sut/img/variantes/seguridad-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Ir al panel del guardia
         </a>
     </div>
     {% endif %}
@@ -320,7 +321,7 @@
           text-white font-bold px-5 py-3
           rounded-xl transition mt-5">
 
-    💬 Hablar con un guardia
+    <img src="{% static 'sut/img/variantes/chat-crema.png' %}" alt="" aria-hidden="true" class="sut-asset-icon"> Hablar con un guardia
 
 </a>
 

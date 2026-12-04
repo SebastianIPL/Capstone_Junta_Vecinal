@@ -1,0 +1,114 @@
+{% extends 'base/base.html' %}
+{% block title %}Gestión de Directiva - SUT{% endblock %}
+{% block content %}
+<section class="space-y-6">
+    <div class="bg-[#6B6B28] text-white p-6 rounded-2xl shadow-sm">
+        <h1 class="text-2xl font-bold">Gestión de Administradores y Directiva</h1>
+        <p class="text-[#F7DCA8] text-sm mt-2">
+            Nombra o revoca cargos administrativos y consulta el historial de cambios.
+        </p>
+    </div>
+
+    <form method="get" class="bg-white rounded-xl border border-[#E4CFAB] p-4 flex flex-wrap gap-3">
+        <label for="buscar_usuario" class="sr-only">Buscar vecino</label>
+        <input id="buscar_usuario" type="search" name="q" value="{{ busqueda }}"
+               placeholder="Buscar por RUT o usuario" class="border rounded-lg px-3 py-2 flex-1 min-w-52">
+        <button class="bg-[#6B6B28] hover:bg-[#55551F] text-white px-5 py-2 rounded-lg font-semibold">
+            Buscar
+        </button>
+    </form>
+
+    <div class="bg-white rounded-xl border border-[#E4CFAB] overflow-x-auto">
+        <table class="w-full text-sm text-left min-w-[760px]">
+            <thead class="bg-[#F7DCA8] text-[#333322]">
+                <tr>
+                    <th class="p-4">Usuario</th>
+                    <th class="p-4">Rol actual</th>
+                    <th class="p-4">Cambiar cargo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr class="border-t border-[#E4CFAB] align-top">
+                    <td class="p-4">
+                        <strong>{{ usuario.get_username }}</strong>
+                        <div class="text-xs text-slate-500 mt-1">ID {{ usuario.pk }}</div>
+                    </td>
+                    <td class="p-4">{{ usuario.role }}</td>
+                    <td class="p-4">
+                        {% if usuario.pk == request.user.pk %}
+                            <span class="text-slate-500">Tu cuenta está protegida</span>
+                        {% elif usuario.is_superuser %}
+                            <span class="text-slate-500">Superusuario protegido</span>
+                        {% else %}
+                        <form method="post" action="{% url 'portal:cambiar_rol_directiva' %}"
+                              class="flex flex-wrap gap-2">
+                            {% csrf_token %}
+                            <input type="hidden" name="usuario_id" value="{{ usuario.pk }}">
+                            <label class="sr-only" for="rol_{{ usuario.pk }}">Nuevo rol</label>
+                            <select name="rol" id="rol_{{ usuario.pk }}" required
+                                    class="border rounded-lg px-3 py-2">
+                                {% for codigo, etiqueta in roles %}
+                                <option value="{{ codigo }}" {% if usuario.role == codigo %}selected{% endif %}>
+                                    {{ etiqueta }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <label class="sr-only" for="motivo_{{ usuario.pk }}">Motivo del cambio</label>
+                            <input type="text" id="motivo_{{ usuario.pk }}" name="motivo"
+                                   placeholder="Motivo del cambio" required maxlength="500"
+                                   class="border rounded-lg px-3 py-2 flex-1 min-w-44">
+                            <button type="submit"
+                                    onclick="return confirm('¿Confirmas el cambio de cargo?');"
+                                    class="bg-[#6B6B28] hover:bg-[#55551F] text-white rounded-lg px-4 py-2">
+                                Guardar
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="p-6 text-center text-slate-500">No se encontraron usuarios activos.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <section class="bg-white rounded-xl border border-[#E4CFAB] overflow-hidden">
+        <div class="bg-[#6B6B28] text-white px-5 py-4">
+            <h2 class="font-bold text-lg">Historial de nombramientos y revocaciones</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[700px] text-left">
+                <thead class="bg-[#F7DCA8]">
+                    <tr>
+                        <th class="p-3">Fecha</th>
+                        <th class="p-3">Usuario</th>
+                        <th class="p-3">Cambio</th>
+                        <th class="p-3">Realizado por</th>
+                        <th class="p-3">Motivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for evento in historial %}
+                    <tr class="border-t border-[#E4CFAB]">
+                        <td class="p-3">{{ evento.fecha|date:"d/m/Y H:i" }}</td>
+                        <td class="p-3">{{ evento.usuario.get_username }}</td>
+                        <td class="p-3">{{ evento.rol_anterior }} → {{ evento.rol_nuevo }}</td>
+                        <td class="p-3">{{ evento.realizado_por.get_username }}</td>
+                        <td class="p-3">{{ evento.motivo|default:"Sin motivo" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="p-5 text-center text-slate-500">Todavía no hay movimientos registrados.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <a href="{% url 'portal:directiva_dashboard' %}"
+       class="inline-block bg-[#8F4D12] hover:bg-[#733B0D] text-white px-5 py-2 rounded-lg">
+        Volver al Panel Directiva
+    </a>
+</section>
+{% endblock %}

@@ -14,9 +14,9 @@
         {% for error in field.errors %}<p class="text-sm text-red-700">{{ error }}</p>{% endfor %}
       </div>
     {% endfor %}
-    <p class="text-sm">Lee la <a class="text-blue-700 underline" href="{% url 'residents:privacidad' %}" target="_blank" rel="noopener">Política de Privacidad</a> antes de registrarte.</p>
-    <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white rounded-lg p-3 font-semibold">Enviar solicitud de registro</button>
+    <p class="text-sm">Lee la <a class="text-[#8F4D12] underline" href="{% url 'residents:privacidad' %}" target="_blank" rel="noopener">Política de Privacidad</a> antes de registrarte.</p>
+    <button type="submit" class="w-full bg-[#6B6B28] hover:bg-[#55551F] text-white rounded-lg p-3 font-semibold">Enviar solicitud de registro</button>
   </form>
-  <a class="text-blue-700 inline-block mt-5" href="{% url 'portal:login' %}">Ya tengo cuenta</a>
+  <a class="text-[#8F4D12] inline-block mt-5" href="{% url 'portal:login' %}">Ya tengo cuenta</a>
 </main>
 {% endblock %}

@@ -1,179 +1,103 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6B6B28">
+    <title>{% block title %}Servicio de Unidad Territorial{% endblock %}</title>
 
-    <title>
-        {% block title %}Sistema Unidad Territorial{% endblock %}
-    </title>
-
-    <!-- Tailwind CSS -->
+    <!-- Se conserva Tailwind como en el proyecto original. -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Se carga DESPUÉS de Tailwind: estilo único para todas las vistas. -->
+    <link rel="stylesheet" href="{% static 'sut/css/tema-global.css' %}?v=20261204">
+    {% block extra_css %}{% endblock %}
 </head>
+<body class="sut-body flex flex-col min-h-screen">
 
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
-
-    <!-- BARRA SUPERIOR -->
-    <nav class="bg-blue-800 text-white shadow-md">
-
+    <!-- Encabezado global: UNA sola barra, verde en todas las páginas -->
+    <nav class="sut-navbar shadow-md" aria-label="Navegación principal"
+         style="background-color: #6B6B28; color: #FFFFFF;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="flex flex-wrap justify-between
-                        items-center gap-3 min-h-16 py-3">
-
-                <!-- LOGO Y NOMBRE -->
-                <div class="flex items-center gap-3">
-
-                    <a href="{% url 'portal:dashboard' %}"
-                       class="text-lg sm:text-xl font-bold
-                              tracking-wide hover:text-blue-100
-                              transition">
-
-                        Junta de Vecinos
-
-                    </a>
-
-                    <span class="hidden sm:inline text-xs
-                                 bg-blue-700 px-2 py-1
-                                 rounded text-blue-200">
-
-                        Portal Vecinal
-
-                    </span>
-
-                </div>
-
-                <!-- USUARIO Y SESIÓN -->
-                <div class="flex flex-wrap items-center gap-3">
-
-                    {% if user.is_authenticated %}
-
-                        <!-- SALUDO -->
-                        <span class="text-sm font-medium
-                                     text-blue-100 hidden sm:inline">
-
-                            Hola,
-                            {{ user.first_name|default:user.username }}
-
+            <div class="min-h-20 flex flex-wrap justify-between items-center gap-3 py-3">
+                <a href="{% url 'portal:dashboard' %}"
+                   class="sut-brand flex items-center gap-3 min-w-0">
+                    <img src="{% static 'sut/img/logo-sut.png' %}"
+                         alt="Logo Servicio de Unidad Territorial"
+                         width="55" height="55"
+                         class="w-12 h-12 sm:w-14 sm:h-14 object-contain flex-shrink-0">
+                    <span class="min-w-0">
+                        <span class="block text-white text-base sm:text-xl font-bold leading-tight">
+                            Servicio de Unidad Territorial
                         </span>
+                        <span class="block text-xs text-[#F7DCA8] mt-1">Portal comunitario</span>
+                    </span>
+                </a>
 
-                        <!-- PANEL DIRECTIVA -->
-                        {% if user.is_staff or user.role == 'DIRECTIVA' or user.role == 'ADMIN' %}
-
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    {% if user.is_authenticated %}
+                        <span class="text-white text-sm hidden md:inline">
+                            Hola, {{ user.first_name|default:user.username }}
+                        </span>
+                        <a href="{% url 'portal:dashboard' %}"
+                           class="sut-nav-link text-xs sm:text-sm px-3 py-2 rounded-lg">Portal Vecinal</a>
+                        {% if user.is_staff or user.is_superuser or user.role == 'DIRECTIVA' or user.role == 'ADMIN' %}
                         <a href="{% url 'portal:directiva_dashboard' %}"
-                           class="text-xs bg-amber-500
-                                  hover:bg-amber-600 text-slate-950
-                                  font-bold px-3 py-2 rounded-lg
-                                  shadow-sm transition whitespace-nowrap">
-
+                           class="sut-nav-directiva text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">
                             Panel Directiva
-
                         </a>
-
                         {% endif %}
-
-                        <!-- CERRAR SESIÓN -->
-                        <form method="post"
-                              action="{% url 'portal:logout' %}">
-
+                        <form method="post" action="{% url 'portal:logout' %}">
                             {% csrf_token %}
-
                             <button type="submit"
-                                    class="text-xs bg-blue-900
-                                           hover:bg-blue-950 px-3 py-2
-                                           rounded-lg border
-                                           border-blue-700 transition">
-
+                                    class="sut-nav-logout text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg">
                                 Cerrar Sesión
-
                             </button>
-
                         </form>
-
                     {% else %}
-
-                        <!-- INICIAR SESIÓN -->
                         <a href="{% url 'portal:login' %}"
-                           class="text-sm bg-white text-blue-800
-                                  hover:bg-blue-50 font-semibold
-                                  px-4 py-2 rounded-lg transition">
-
+                           class="sut-nav-directiva text-sm font-semibold px-4 py-2 rounded-lg">
                             Iniciar Sesión
-
                         </a>
-
                     {% endif %}
-
                 </div>
-
             </div>
-
         </div>
-
     </nav>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="flex-grow max-w-7xl w-full mx-auto
-                 px-4 sm:px-6 lg:px-8 py-8">
-
-        <!-- MENSAJES DEL SISTEMA -->
+    <main class="sut-main flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {% if messages %}
-
         <div class="mb-6 space-y-3">
-
             {% for message in messages %}
-
-            <div class="p-4 rounded-xl text-sm
-                        font-medium shadow-sm
-
-                        {% if 'error' in message.tags %}
-                            bg-rose-100 text-rose-800
-                            border border-rose-200
-
-                        {% elif 'warning' in message.tags %}
-                            bg-amber-100 text-amber-800
-                            border border-amber-200
-
-                        {% else %}
-                            bg-emerald-100 text-emerald-800
-                            border border-emerald-200
-
-                        {% endif %}">
-
+            <div role="alert" class="p-4 rounded-xl text-sm font-medium shadow-sm
+                {% if 'error' in message.tags %}
+                    bg-rose-100 text-rose-800 border border-rose-200
+                {% elif 'warning' in message.tags %}
+                    bg-amber-100 text-amber-800 border border-amber-200
+                {% else %}
+                    bg-emerald-100 text-emerald-800 border border-emerald-200
+                {% endif %}">
                 {{ message }}
-
             </div>
-
             {% endfor %}
-
         </div>
-
         {% endif %}
 
-        <!-- PÁGINAS DEL SISTEMA -->
-        {% block content %}
-        {% endblock %}
-
+        {% block content %}{% endblock %}
     </main>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="bg-white border-t border-slate-200 py-5">
-
-        <div class="max-w-7xl mx-auto px-4 text-center">
-
-            <p class="text-xs text-slate-500">
-
-                Sistema Unidad Territorial
-                &copy; {% now "Y" %}
-                - Gestión Comunitaria Transparente
-
+    <!-- Footer global verde en TODAS las páginas que extienden esta base -->
+    <footer class="sut-footer mt-auto" style="background-color: #6B6B28; color: #FFFFFF;">
+        <div class="max-w-7xl mx-auto px-4 py-6 text-center">
+            <p class="font-bold text-sm text-white">Servicio de Unidad Territorial</p>
+            <p class="text-xs text-[#F7DCA8] mt-1">Gestión Comunitaria Transparente</p>
+            <p class="text-xs text-white/80 mt-2">
+                &copy; {% now "Y" %} Servicio de Unidad Territorial
             </p>
-
         </div>
-
     </footer>
 
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

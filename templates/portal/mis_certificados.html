@@ -11,7 +11,7 @@
     </div>
     <div class="space-x-3">
         <a href="{% url 'portal:dashboard' %}" class="text-sm font-medium text-slate-500 hover:text-slate-800">Volver</a>
-        <a href="{% url 'certificates:solicitar' %}" class="bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition">
+        <a href="{% url 'certificates:solicitar' %}" class="bg-[#6B6B28] hover:bg-[#55551F] text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition">
             + Solicitar Certificado
         </a>
     </div>
@@ -44,7 +44,7 @@
                     </td>
                     <td class="p-4 text-right">
                         {% if cert.status == 'APROBADO' %}
-                            <a href="{% url 'certificates:download_pdf' cert.id %}" target="_blank" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs px-3 py-1.5 rounded transition">
+                            <a href="{% url 'certificates:download_pdf' cert.id %}" target="_blank" class="inline-block bg-[#6B6B28] hover:bg-[#55551F] text-white font-medium text-xs px-3 py-1.5 rounded transition">
                                 Descargar PDF
                             </a>
                         {% else %}
